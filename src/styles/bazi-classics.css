@@ -1,0 +1,41 @@
+/* Detail cards used by traditional chart renderers. */
+@layer components.base, components.responsive;
+@layer components.base {
+  .bazi-shensha-list { display: grid; justify-items: center; gap: 4px; width: 100%; }
+  .bazi-shensha-tag { --bazi-shensha-tone: var(--text-secondary); display: inline-flex; align-items: center; min-height: 20px; padding: 2px 6px; border: 1px solid color-mix(in srgb, var(--bazi-shensha-tone) 24%, transparent); border-radius: 6px; background: color-mix(in srgb, var(--bazi-shensha-tone) 9%, transparent); color: var(--bazi-shensha-tone); font-size: 10px; font-weight: 600; line-height: 1.2; }
+  .bazi-shensha-tag.is-lucky { --bazi-shensha-tone: #15803d; }
+  .bazi-shensha-tag.is-unlucky { --bazi-shensha-tone: #b91c1c; }
+  .bazi-shensha-tag.is-neutral { --bazi-shensha-tone: #a16207; }
+  .bazi-shensha-empty { color: var(--text-muted); }
+  :root[data-theme='dark'] .bazi-shensha-tag.is-lucky { --bazi-shensha-tone: #86efac; }
+  :root[data-theme='dark'] .bazi-shensha-tag.is-unlucky { --bazi-shensha-tone: #fca5a5; }
+  :root[data-theme='dark'] .bazi-shensha-tag.is-neutral { --bazi-shensha-tone: #fcd34d; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .bazi-shensha-tag.is-lucky { --bazi-shensha-tone: #86efac; }
+    :root:not([data-theme='light']) .bazi-shensha-tag.is-unlucky { --bazi-shensha-tone: #fca5a5; }
+    :root:not([data-theme='light']) .bazi-shensha-tag.is-neutral { --bazi-shensha-tone: #fcd34d; }
+  }
+  .bazi-stem-revealed { display: inline-grid; place-items: center; width: 14px; height: 14px; margin-left: 0; border-radius: 4px; background: color-mix(in srgb, var(--accent-strong) 13%, transparent); color: var(--accent-strong); font-size: 10px; font-weight: 700; line-height: 1; }
+  .ziwei-relation-triangle { fill: none; vector-effect: non-scaling-stroke; stroke: currentColor; stroke-width: 1.25; stroke-dasharray: 4 6; stroke-linecap: round; opacity: 0.32; }
+  .ziwei-detail-card { margin-top: 0; padding: 14px 0 0; border-radius: 0; border: none; border-top: 1px solid var(--border-soft); background: transparent; display: grid; gap: 12px; }
+  .ziwei-detail-head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+  .ziwei-detail-head h4 { margin: 0; color: var(--text-strong); font-size: 18px; }
+  .wb-computed-list { display: grid; gap: 7px; }
+  .wb-computed-item { display: grid; gap: 3px; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border-soft); background: var(--surface-elevated); }
+  .wb-computed-title { font-size: 13px; font-weight: 600; color: var(--accent-strong); }
+  .wb-computed-item.is-good .wb-computed-title { color: var(--success-text); }
+  .wb-computed-desc { margin: 0; font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+  .wb-computed-quote { font-size: 12px; color: var(--text-muted); }
+  .wb-computed-item.is-good { border-color: color-mix(in srgb, var(--success-text) 32%, transparent); background: color-mix(in srgb, var(--success-text) 8%, var(--surface-base)); }
+  .wb-computed-item.is-bad { border-color: color-mix(in srgb, var(--danger-text) 30%, transparent); background: color-mix(in srgb, var(--danger-text) 8%, var(--surface-base)); }
+}
+@layer components.responsive {
+  @media (max-width: 679px) {
+    .ziwei-detail-head, .ziwei-detail-head > div { min-width: 0; }
+    .ziwei-detail-head { display: flex; flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 6px; }
+    .ziwei-detail-head h4 { font-size: 16px; }
+    .ziwei-detail-card { margin-top: 8px; gap: 8px; padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--surface-base); box-shadow: none; }
+    .bazi-stem-revealed { width: 12px; height: 12px; margin-left: 0; font-size: 8.5px; }
+    .bazi-shensha-tag { min-height: 20px; padding: 2px 6px; font-size: 11px; font-weight: 600; border-radius: 4px; }
+  }
+}

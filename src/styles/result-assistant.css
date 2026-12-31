@@ -1,0 +1,10 @@
+@reference "./tailwind.css";
+@layer components.base, components.responsive;
+@layer components.base {
+  .workspace-result-assistant-pane .workspace-ai-layout > .workspace-ui-surface:not(.panel-ai-chat) { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  #ai-output:empty, #ai-status:empty { display: none; }
+  @media (max-width: 679px) {
+    .workspace-result-assistant-stage.is-prompt-stage .workspace-prompt-delivery-button.is-hero-copy { @apply hidden; }
+    .workspace-result-assistant-stage.is-prompt-stage .workspace-prompt-preview-body > pre { @apply max-h-none overflow-visible; }
+  }
+}
